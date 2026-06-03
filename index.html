@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Internet Baby Club — Início</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Matangi:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/style.css" />
+</head>
+<body>
+
+<div id="drawers-placeholder"></div>
+<div id="navbar-placeholder"></div>
+
+<!-- ═══ HERO ══════════════════════════════════════════════ -->
+<section class="hero-section" aria-label="Banner principal">
+  <div class="hero-inner max-w">
+
+    <!-- Banner Esquerdo -->
+    <div class="hero-left" id="hero-left">
+      <div class="hero-right-content">
+        <p class="hero-collection-label" id="hero-label">Coleção 2026</p>
+        <a href="./pages/lancamentos.html" class="hero-cta-btn" id="hero-cta">
+          Ver lançamentos
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </a>
+      </div>
+    </div>
+
+        <!-- Banner Direito (carrossel) -->
+    <div class="hero-right" id="hero-right">
+      <div class="hero-carousel" id="hero-carousel">
+
+        <!-- Slide 1 -->
+        <div class="hero-slide active">
+          <span class="hero-tag">✦ Fan Merchandise</span>
+          <h1 class="hero-h1">Bem-vindos ao<br>Internet Baby Club</h1>
+          <p class="hero-sub">Um espaçinho feito de fãs para fãs, porque ninguém entende um fã melhor do que outro fã.</p>
+          <div class="hero-btns">
+            <a href="./pages/produtos.html" class="btn-hero-main">
+              Entrar no Clube
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+            <a href="./pages/sobre.html" class="btn-hero-sec">Sobre a loja</a>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="hero-slide">
+          <span class="hero-tag">✦ Novo Drop</span>
+          <h1 class="hero-h1">Coleção<br>2026 chegou</h1>
+          <p class="hero-sub">Peças exclusivas com a estética que você ama. Edições limitadas, corra!</p>
+          <div class="hero-btns">
+            <a href="./pages/lancamentos.html" class="btn-hero-main">
+              Ver lançamentos
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="hero-slide">
+          <span class="hero-tag">✦ Fan Art</span>
+          <h1 class="hero-h1">Artistas<br>incríveis</h1>
+          <p class="hero-sub">Conheça os artistas por trás dos produtos. Arte feita com amor e dedicação.</p>
+          <div class="hero-btns">
+            <a href="./pages/artistas.html" class="btn-hero-main">
+              Ver artistas
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="hero-slide">
+          <span class="hero-tag">✦ Exclusivo</span>
+          <h1 class="hero-h1">Pôsteres<br>limitados</h1>
+          <p class="hero-sub">Cada pôster é uma obra de arte. Colecione os seus favoritos antes que acabem.</p>
+          <div class="hero-btns">
+            <a href="./pages/produtos.html?cat=posters" class="btn-hero-main">
+              Ver pôsteres
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Slide 5 -->
+        <div class="hero-slide">
+          <span class="hero-tag">✦ Para fãs</span>
+          <h1 class="hero-h1">Moda que<br>faz sentido</h1>
+          <p class="hero-sub">Camisetas, bonés e ecobags pra você usar e mostrar quem você é.</p>
+          <div class="hero-btns">
+            <a href="./pages/produtos.html?cat=camisetas" class="btn-hero-main">
+              Ver moda
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </a>
+          </div>
+        </div>
+
+      </div><!-- fim hero-carousel -->
+
+      <!-- Seta esquerda -->
+      <button class="scroll-btn left hero-arrow" id="hero-prev" onclick="heroSlide(-1)" aria-label="Banner anterior">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <!-- Seta direita -->
+      <button class="scroll-btn right hero-arrow" id="hero-next" onclick="heroSlide(1)" aria-label="Próximo banner">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+
+      <!-- Bolinhas -->
+      <div class="hero-dots" id="hero-dots">
+        <button class="hero-dot active" onclick="heroGoTo(0)"></button>
+        <button class="hero-dot" onclick="heroGoTo(1)"></button>
+        <button class="hero-dot" onclick="heroGoTo(2)"></button>
+        <button class="hero-dot" onclick="heroGoTo(3)"></button>
+        <button class="hero-dot" onclick="heroGoTo(4)"></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CATEGORIES ════════════════════════════════════════ -->
+<section style="padding:16px 32px 32px">
+  <div class="max-w">
+    <h2 class="section-title" style="margin-bottom:2px">Categorias</h2>
+    <div class="cat-scroll-wrap">
+      <button class="scroll-btn left" onclick="scrollCats(-1)">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="cat-scroll" id="cat-scroll"></div>
+      <button class="scroll-btn right" onclick="scrollCats(1)">
+        <svg viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURED PRODUCTS ═════════════════════════════════ -->
+<section style="padding:16px 32px 32px">
+  <div class="max-w">
+    <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:12px;">
+  <h2 class="section-title">Destaques</h2>
+
+  <a href="./pages/produtos.html" class="see-all">
+    Ver todos
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+      <line x1="5" y1="12" x2="19" y2="12"/>
+      <polyline points="12 5 19 12 12 19"/>
+    </svg>
+  </a>
+</div>
+    <div class="products-grid" id="featured-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ NEW DROPS ═════════════════════════════════════════ -->
+<section style="padding:16px 32px 32px">
+  <div class="max-w">
+    <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:12px;">
+  <h2 class="section-title">Novidades</h2>
+  <a href="./pages/lancamentos.html" class="see-all">
+        Ver tudo
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="products-grid" id="newdrops-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ ARTISTS ═══════════════════════════════════════════ -->
+<section style="padding:16px 32px 32px">
+  <div class="max-w">
+    <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:12px;">
+      <h2 class="section-title">Artistas em Destaque</h2>
+      <a href="./pages/artistas.html" class="see-all">
+        Ver todos
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+    <div class="artists-grid" id="artists-home-grid"></div>
+  </div>
+</section>
+
+<!-- ═══ ABOUT STRIP ═══════════════════════════════════════="}
+<section style="padding:8px 32px 8px">
+  <div class="max-w">
+    <div class="about-strip">
+      <div>
+        <h2>Feito de fãs<br>para fãs</h2>
+        <p>Cada produto é criado com carinho especialmente para quem ama música e cultura pop. Nossa missão é transformar esse amor em algo que você possa guardar e usar.</p>
+      </div>
+      <a href="./pages/sobre.html" class="btn-about">
+        Conheça a loja
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ NEWSLETTER ═════════════════════════════════════════ -->
+<section style="padding:8px 32px 32px">
+  <div class="max-w">
+    <div class="newsletter-box">
+      <h2>Entre para o clube</h2>
+      <p>Cadastre seu e-mail e ganhe 10% off no primeiro pedido. Fique por dentro dos lançamentos e drops exclusivos!</p>
+      <div id="nl-form-wrap">
+        <form class="newsletter-form" onsubmit="handleNewsletter(event)">
+          <input class="nl-input" type="email" placeholder="seuemail@exemplo.com" required />
+          <button type="submit" class="btn-nl">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Entrar
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="./assets/js/main.js"></script>
+<script type="module" src="./assets/js/auth.js"></script>
+<script>
+  initPage('home');
+  /* Hero hover */
+/* ── Hero carrossel ── */
+let heroIndex = 0;
+const heroSlides = document.querySelectorAll('.hero-slide');
+const heroDots   = document.querySelectorAll('.hero-dot');
+
+function heroGoTo(n) {
+  heroSlides[heroIndex].classList.remove('active');
+  heroDots[heroIndex].classList.remove('active');
+  heroIndex = (n + heroSlides.length) % heroSlides.length;
+  heroSlides[heroIndex].classList.add('active');
+  heroDots[heroIndex].classList.add('active');
+}
+function heroSlide(dir) { heroGoTo(heroIndex + dir); }
+
+// Auto-play desabilitado para evitar movimento quando a página fica parada
+// setInterval(() => heroSlide(1), 5000);
+
+/* ── Hero hover (banner direito expande pra esquerda) ── */
+const heroRight = document.getElementById('hero-right');
+const heroLeft  = document.getElementById('hero-left');
+heroRight.addEventListener('mouseenter', () => {
+  heroRight.classList.add('hovered');
+  heroLeft.style.flex    = '0 0 0%';
+  heroLeft.style.opacity = '0';
+  heroLeft.style.minWidth = '0';
+});
+heroRight.addEventListener('mouseleave', () => {
+  heroRight.classList.remove('hovered');
+  heroLeft.style.flex     = '';
+  heroLeft.style.opacity  = '';
+  heroLeft.style.minWidth = '';
+  heroLeft.style.padding  = '';
+  heroRight.style.flex    = '';
+  document.getElementById('hero-label').textContent = 'Coleção 2026';
+});
+
+  /* Categories */
+  function scrollCats(dir) { document.getElementById('cat-scroll').scrollBy({ left: dir * 200, behavior: 'smooth' }); }
+  document.getElementById('cat-scroll').innerHTML = CATEGORIES.map(c =>
+    `<a class="cat-item" href="./pages/produtos.html?cat=${c.id}">
+      <span class="cat-emoji"><img src="${imageUrl(c.image)}" alt="${c.name}" /></span>
+      <span class="cat-name">${c.name}</span>
+    </a>`
+  ).join('');
+
+  /* Featured */
+  document.getElementById('featured-grid').innerHTML = PRODUCTS.slice(0,6).map(p => buildProductCard(p)).join('');
+
+  /* New Drops */
+  document.getElementById('newdrops-grid').innerHTML = PRODUCTS.filter(p=>p.isNew).slice(0,3).map(p => buildProductCard(p,true)).join('');
+
+  /* Artists */
+  document.getElementById('artists-home-grid').innerHTML = ARTISTS.slice(0,3).map(a =>
+    `<div class="artist-card" onclick="location.href='./pages/artistas.html?artist=${a.id}'">
+      <div class="artist-avatar" style="background:${COLOR_MAP[a.color]||'var(--ibc-cream)'}"><img src="${imageUrl(a.image)}" alt="${a.name}" /></div>
+      <div>
+        <div class="artist-tag">${a.tag}</div>
+        <div class="artist-name">${a.name}</div>
+        <div class="artist-desc">${a.desc}</div>
+      </div>
+    </div>`
+  ).join('');
+</script>
+</body>
+</html>

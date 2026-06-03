@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meu Perfil — Internet Baby Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+
+<div id="drawers-placeholder"></div>
+<div id="navbar-placeholder"></div>
+
+<div class="page-wrap-sm">
+  <div class="perfil-header">
+    <div class="perfil-avatar"><img src="../assets/images/placeholder.svg" alt="Perfil" /></div>
+    <div>
+      <div class="perfil-name" id="user-display-name">Meu Perfil</div>
+      <div class="perfil-sub">Gerencie suas informações e pedidos</div>
+    </div>
+  </div>
+
+  <div class="perfil-tabs">
+    <button class="perfil-tab active" onclick="setTab('dados')">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Dados Pessoais
+    </button>
+    <button class="perfil-tab" onclick="setTab('pedidos')">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+      Meus Pedidos
+    </button>
+    <button class="perfil-tab" onclick="setTab('wishlist')">
+      <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+      Lista de Desejos
+    </button>
+    <button class="perfil-tab" onclick="setTab('config')">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      Configurações
+    </button>
+  </div>
+
+  <div class="perfil-content" id="perfil-content"></div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script>
+  const TABS = {
+    dados: () => `
+  <h2 style="font-size:13px;font-weight:700;text-transform:uppercase;margin-bottom:20px">Dados Pessoais</h2>
+  <label class="perfil-field-label">Nome Completo</label>
+  <input class="perfil-input" id="campo-nome" type="text" placeholder="Nome Completo" />
+  <label class="perfil-field-label">E-mail</label>
+  <input class="perfil-input" id="campo-email" type="email" placeholder="E-mail" />
+  <label class="perfil-field-label">CPF</label>
+  <input class="perfil-input" id="campo-cpf" type="text" placeholder="000.000.000-00" />
+  <label class="perfil-field-label">Telefone</label>
+  <input class="perfil-input" id="campo-telefone" type="text" placeholder="(11) 99999-9999" />
+  <label class="perfil-field-label">Data de Nascimento</label>
+  <input class="perfil-input" id="campo-nascimento" type="date" />
+  <label class="perfil-field-label">Endereço de Entrega</label>
+  <input class="perfil-input" id="campo-endereco" type="text" placeholder="Rua, número, bairro, cidade" />
+  <label class="perfil-field-label">Tamanho preferido</label>
+  <select class="perfil-input" id="campo-tamanho">
+    <option>PP</option><option>P</option><option>M</option><option>G</option><option>GG</option>
+  </select>
+  <button class="btn-save" id="btn-salvar-dados">Salvar alterações</button>`,
+  };
+
+  let activeTab = 'dados';
+  function setTab(tab) {
+    activeTab = tab;
+    document.querySelectorAll('.perfil-tab').forEach((b,i) => b.classList.toggle('active', ['dados','pedidos','wishlist','config'][i] === tab));
+    document.getElementById('perfil-content').innerHTML = TABS[tab]();
+    
+    // Configura o clique do botão do Google caso entre na aba Configurações
+    if (tab === 'config') {
+      const btn = document.getElementById("btn-google");
+      if (btn) {
+        btn.onclick = () => {
+          if (window.logarComGoogle) {
+            window.logarComGoogle();
+          } else {
+            alert("O script Firebase ainda não carregou totalmente.");
+          }
+        };
+      }
+    }
+  }
+
+  // Inicializa a página carregando os elementos necessários se a função existir
+  if (typeof initPage === 'function') { initPage(''); }
+  setTab('dados');
+</script>
+
+<script type="module" src="../assets/js/main.js"></script>
+<script type="module" src="../assets/js/perfil.js"></script> 
+<script type="module" src="../assets/js/auth.js"></script> 
+</body>
+</html>

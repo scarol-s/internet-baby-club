@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Acompanhar Pedido — Internet Baby Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Matangi&display=swap" rel="stylesheet" /> 
+  <link rel="stylesheet" href="../assets/css/style.css" />
+</head>
+<body>
+
+<div id="drawers-placeholder"></div>
+<div id="navbar-placeholder"></div>
+
+<div class="page-wrap">
+  <div class="section-header" style="justify-content:center; text-align:center; flex-direction:column; align-items:center; gap:12px; margin-bottom:32px">
+    <h1 class="section-title">Acompanhar Pedido</h1>
+    <p style="font-size:13px; opacity:0.6; font-weight:500; margin:0">Insira o número do pedido ou CPF para rastrear.</p>
+  </div>
+
+  <form class="tracking-form" onsubmit="trackOrder(event)">
+    <input class="tracking-input" type="text" id="tracking-input" placeholder="Nº do pedido ou CPF" />
+    <button type="submit" class="btn-track">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+    </button>
+  </form>
+
+  <div id="tracking-result"></div>
+</div>
+
+<div id="footer-placeholder"></div>
+
+<script src="../assets/js/main.js"></script>
+<script type="module" src="../assets/js/auth.js"></script>
+<script>
+  initPage('');
+
+  const STEPS = [
+    { label:"Confirmado",   icon:"placeholder.svg", date:"19/05/2025 - 14:32", desc:"Pedido recebido com sucesso!", active:true },
+    { label:"Em separação", icon:"placeholder.svg", date:"19/05/2025 - 16:00", desc:"Seus produtos estão sendo separados.", active:true },
+    { label:"Enviado",      icon:"placeholder.svg", date:"20/05/2025 - 09:15", desc:"Pacote entregue à transportadora.", active:true },
+    { label:"A caminho",    icon:"placeholder.svg", date:"",                   desc:"Em trânsito para o destino.", active:false },
+    { label:"Entregue",     icon:"placeholder.svg", date:"",                   desc:"Pedido entregue!", active:false },
+  ];
+
+  function trackOrder(e) {
+    e.preventDefault();
+    const q = document.getElementById('tracking-input').value.trim();
+    if (!q) return;
+    document.getElementById('tracking-result').innerHTML = `
+      <div class="tracking-box">
+        <h2 style="font-size:13px;font-weight:700;margin-bottom:24px">Status do pedido #${q}</h2>
+        <div class="tracking-steps">
+          <div class="tracking-line"></div>
+          ${STEPS.map(s => `
+            <div class="tracking-step ${s.active?'':'step-inactive'}">
+              <div class="step-dot ${s.active?'active':'inactive'}"><img src="${imageUrl(s.icon)}" alt="${s.label}" /></div>
+              <div class="step-label">${s.label}</div>
+              ${s.date ? `<div class="step-date">${s.date}</div>` : ''}
+              <div class="step-desc">${s.desc}</div>
+            </div>`).join('')}
+        </div>
+      </div>`;
+  }
+</script>
+</body>
+</html>
+
